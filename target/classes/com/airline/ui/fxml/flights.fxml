@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.airline.ui.controller.FlightController"
+      spacing="14" styleClass="content-pane">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Flights" styleClass="page-title"/>
+
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search by flight no, origin, destination..."
+                   HBox.hgrow="ALWAYS" styleClass="text-field"/>
+        <Button text="Search" onAction="#handleSearch" styleClass="btn-secondary"/>
+    </HBox>
+
+
+    <TableView fx:id="flightTable" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"          prefWidth="45"/>
+            <TableColumn fx:id="colFlightNo" text="Flight No"   prefWidth="90"/>
+            <TableColumn fx:id="colOrigin"   text="Origin"      prefWidth="120"/>
+            <TableColumn fx:id="colDest"     text="Destination" prefWidth="120"/>
+            <TableColumn fx:id="colDeparture" text="Departure"  prefWidth="140"/>
+            <TableColumn fx:id="colTotal"    text="Total"       prefWidth="55"/>
+            <TableColumn fx:id="colAvail"    text="Available"   prefWidth="75"/>
+        </columns>
+        <placeholder><Label text="No flights found"/></placeholder>
+    </TableView>
+
+
+    <TitledPane text="Add / Edit Flight" expanded="true" styleClass="form-pane">
+        <GridPane hgap="12" vgap="8">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+            <Label text="Flight No"   GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+            <TextField fx:id="flightNoField" promptText="e.g. AA1234"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="text-field" prefWidth="180"/>
+
+            <Label text="Origin"      GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="field-label"/>
+            <TextField fx:id="originField" promptText="e.g. Bishkek"
+                       GridPane.columnIndex="3" GridPane.rowIndex="0" styleClass="text-field" prefWidth="180"/>
+
+            <Label text="Destination" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+            <TextField fx:id="destField" promptText="e.g. Istanbul"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="text-field"/>
+
+            <Label text="Departure"   GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="field-label"/>
+            <TextField fx:id="departureField" promptText="yyyy-MM-dd HH:mm"
+                       GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="text-field"/>
+
+            <Label text="Total Seats" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+            <TextField fx:id="totalSeatsField" promptText="e.g. 150"
+                       GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="text-field"/>
+        </GridPane>
+    </TitledPane>
+
+
+    <HBox spacing="8">
+        <Button text="Add"    onAction="#handleAdd"    styleClass="btn-primary"/>
+        <Button text="Update" onAction="#handleUpdate" styleClass="btn-secondary"/>
+        <Button text="Delete" onAction="#handleDelete" styleClass="btn-danger"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Export CSV"  onAction="#handleExportCSV"  styleClass="btn-link"/>
+        <Button text="Export JSON" onAction="#handleExportJSON" styleClass="btn-link"/>
+        <Button text="Import CSV"  onAction="#handleImportCSV"  styleClass="btn-link"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" styleClass="status-label"/>
+</VBox>

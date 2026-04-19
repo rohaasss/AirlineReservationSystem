@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.airline.ui.controller.BookingController"
+      spacing="14" styleClass="content-pane">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Bookings" styleClass="page-title"/>
+
+    <TableView fx:id="bookingTable" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colId"        text="ID"        prefWidth="50"/>
+            <TableColumn fx:id="colFlight"    text="Flight"    prefWidth="100"/>
+            <TableColumn fx:id="colPassenger" text="Passenger" prefWidth="180"/>
+            <TableColumn fx:id="colDate"      text="Date"      prefWidth="140"/>
+            <TableColumn fx:id="colStatus"    text="Status"    prefWidth="100"/>
+        </columns>
+        <placeholder><Label text="No bookings found"/></placeholder>
+    </TableView>
+
+    <TitledPane text="New Booking" expanded="true" styleClass="form-pane">
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+            <VBox spacing="4">
+                <Label text="Select Flight" styleClass="field-label"/>
+                <ComboBox fx:id="flightCombo" prefWidth="280" styleClass="combo-box"
+                          promptText="Choose flight..."/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Select Passenger" styleClass="field-label"/>
+                <ComboBox fx:id="passengerCombo" prefWidth="260" styleClass="combo-box"
+                          promptText="Choose passenger..."/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text=" " styleClass="field-label"/>
+                <Button text="Book Now" onAction="#handleBook" styleClass="btn-primary" prefHeight="36"/>
+            </VBox>
+        </HBox>
+    </TitledPane>
+
+    <HBox spacing="8">
+        <Button text="Cancel Booking" onAction="#handleCancel" styleClass="btn-secondary"/>
+        <Button text="Delete Booking" onAction="#handleDelete"  styleClass="btn-danger"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Export CSV"  onAction="#handleExportCSV"  styleClass="btn-link"/>
+        <Button text="Export JSON" onAction="#handleExportJSON" styleClass="btn-link"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" styleClass="status-label"/>
+</VBox>

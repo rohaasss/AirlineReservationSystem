@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.airline.ui.controller.DashboardController"
+            fx:id="rootPane"
+            styleClass="root-pane">
+
+
+    <left>
+        <VBox styleClass="sidebar" spacing="4" minWidth="200">
+            <padding><Insets top="24" right="12" bottom="24" left="12"/></padding>
+
+
+            <Label text="✈ Airline" styleClass="sidebar-logo"/>
+            <Label text="Reservation System" styleClass="sidebar-sub"/>
+
+            <Separator style="-fx-padding: 8 0 8 0;"/>
+
+
+            <Label fx:id="welcomeLabel" styleClass="sidebar-user" wrapText="true"/>
+            <Label fx:id="roleLabel"    styleClass="sidebar-role"/>
+
+            <Separator style="-fx-padding: 8 0 8 0;"/>
+
+
+            <Button text="✈  Flights"     onAction="#showFlights"     styleClass="nav-btn" maxWidth="Infinity"/>
+            <Button text="👤  Passengers"  onAction="#showPassengers"  styleClass="nav-btn" maxWidth="Infinity"/>
+            <Button text="🎫  Bookings"    onAction="#showBookings"    styleClass="nav-btn" maxWidth="Infinity"/>
+
+
+            <VBox fx:id="adminOnlySection" spacing="4">
+                <Separator style="-fx-padding: 8 0 4 0;"/>
+                <Label text="Admin tools" styleClass="section-label"/>
+            </VBox>
+
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Sign Out" onAction="#handleLogout" styleClass="btn-danger" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+
+</BorderPane>
