@@ -3,51 +3,69 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.airline.ui.controller.LoginController"
-      styleClass="root-pane"
-      spacing="0" alignment="CENTER">
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.airline.ui.controller.LoginController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            style="-fx-background-color:#f0f4f8; -fx-background:#f0f4f8; -fx-border-color:transparent;">
 
+    <VBox spacing="0" alignment="CENTER" style="-fx-background-color:#f0f4f8;">
 
-    <VBox styleClass="login-header" spacing="6" alignment="CENTER">
-        <Label text="✈ AirlineReservation" styleClass="app-title"/>
-        <Label text="Sign in to your account" styleClass="subtitle"/>
-    </VBox>
-
-
-    <VBox styleClass="login-card" spacing="14">
-        <padding><Insets top="30" right="36" bottom="24" left="36"/></padding>
-
-        <Label text="Username" styleClass="field-label"/>
-        <TextField fx:id="usernameField" promptText="Enter username" styleClass="text-field"/>
-
-        <Label text="Password" styleClass="field-label"/>
-        <PasswordField fx:id="passwordField" promptText="Enter password" styleClass="text-field"/>
-
-        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
-
-        <Button text="Sign In" onAction="#handleLogin" styleClass="btn-primary" maxWidth="Infinity"/>
-
-        <Separator/>
-
-        <Button text="Create new account ▾" onAction="#handleShowRegister"
-                styleClass="btn-link" maxWidth="Infinity"/>
-
-
-        <VBox fx:id="registerBox" spacing="10">
-            <Label text="New Username" styleClass="field-label"/>
-            <TextField fx:id="regUsernameField" promptText="Choose username" styleClass="text-field"/>
-
-            <Label text="New Password" styleClass="field-label"/>
-            <PasswordField fx:id="regPasswordField" promptText="Min 4 characters" styleClass="text-field"/>
-
-            <Label text="Role" styleClass="field-label"/>
-            <ComboBox fx:id="regRoleBox" maxWidth="Infinity" styleClass="combo-box"/>
-
-            <Label fx:id="registerErrorLabel" styleClass="error-label" wrapText="true"/>
-
-            <Button text="Register" onAction="#handleRegister"
-                    styleClass="btn-secondary" maxWidth="Infinity"/>
+        <VBox styleClass="login-header" spacing="6" alignment="CENTER">
+            <padding><Insets top="30" right="0" bottom="24" left="0"/></padding>
+            <Label text="AirlineReservation" styleClass="app-title"/>
+            <Label text="Sign in to your account" styleClass="subtitle"/>
         </VBox>
+
+        <VBox styleClass="login-card" spacing="12"
+              style="-fx-max-width:380px; -fx-alignment:center;">
+            <padding><Insets top="24" right="36" bottom="24" left="36"/></padding>
+
+            <Label text="Username" styleClass="field-label" maxWidth="Infinity"/>
+            <TextField fx:id="usernameField" promptText="Enter username"
+                       styleClass="text-field" maxWidth="Infinity"/>
+
+            <Label text="Password" styleClass="field-label" maxWidth="Infinity"/>
+            <PasswordField fx:id="passwordField" promptText="Enter password"
+                           styleClass="text-field" maxWidth="Infinity"/>
+
+            <Label fx:id="errorLabel" styleClass="error-label"
+                   wrapText="true" maxWidth="Infinity"/>
+
+            <Button text="Sign In" onAction="#handleLogin"
+                    styleClass="btn-primary" maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <Button text="Create new account" onAction="#handleShowRegister"
+                    styleClass="btn-link" maxWidth="Infinity"/>
+
+            <VBox fx:id="registerBox" spacing="10" maxWidth="Infinity">
+                <Separator/>
+                <Label text="New account"
+                       style="-fx-font-size:13px;-fx-font-weight:bold;-fx-text-fill:#1a2e4a;"
+                       maxWidth="Infinity"/>
+
+                <Label text="Username" styleClass="field-label" maxWidth="Infinity"/>
+                <TextField fx:id="regUsernameField" promptText="Choose username"
+                           styleClass="text-field" maxWidth="Infinity"/>
+
+                <Label text="Password" styleClass="field-label" maxWidth="Infinity"/>
+                <PasswordField fx:id="regPasswordField" promptText="Min 4 characters"
+                               styleClass="text-field" maxWidth="Infinity"/>
+
+                <Label text="Role" styleClass="field-label" maxWidth="Infinity"/>
+                <ComboBox fx:id="regRoleBox" maxWidth="Infinity"/>
+
+                <Label fx:id="registerErrorLabel" styleClass="error-label"
+                       wrapText="true" maxWidth="Infinity"/>
+
+                <Button text="Register" onAction="#handleRegister"
+                        styleClass="btn-secondary" maxWidth="Infinity"/>
+            </VBox>
+
+        </VBox>
+
+        <padding><Insets bottom="30"/></padding>
     </VBox>
-</VBox>
+</ScrollPane>

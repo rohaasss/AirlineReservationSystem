@@ -24,10 +24,11 @@ public class App extends Application {
         FXMLLoader loader = new FXMLLoader(
                 App.class.getResource("/com/airline/ui/fxml/login.fxml")
         );
-        Scene scene = new Scene(loader.load(), 420, 500);
+        Scene scene = new Scene(loader.load(), 440, 580);
         scene.getStylesheets().add(
                 App.class.getResource("/com/airline/ui/css/styles.css").toExternalForm()
         );
+        primaryStage.setResizable(true);
         primaryStage.setScene(scene);
     }
 
